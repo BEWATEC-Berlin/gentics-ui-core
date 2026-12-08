@@ -19,7 +19,7 @@ import {ModalService} from '../modal/modal.service';
 import {DateTimePickerFormatProvider} from './date-time-picker-format-provider.service';
 import {DateTimePickerModal} from './date-time-picker-modal.component';
 import {DateTimePickerStrings} from './date-time-picker-strings';
-import {momentjs, Moment} from './momentjs-workaround';
+import {momentjs, Moment} from '../../common/momentjs.import';
 
 export {DateTimePickerStrings};
 
@@ -61,7 +61,7 @@ export class DateTimePicker implements ControlValueAccessor, OnInit, OnDestroy {
     /** Value to set on the ngModel when the DatePicker is cleared. */
     @Input() emptyValue: any = null;
 
-    /** Value to be set as default value. */
+    /** Default date/time in milliseconds since the Unix epoch when no value is selected. */
     @Input() defaultDateTime: number;
 
     /** The date/time value as a unix timestamp (in seconds). */

@@ -1,21 +1,24 @@
 {
   "name": "@bewatec-berlin/gentics-ui-core",
-  "version": "8.0.42",
+  "version": "13.1.0",
   "license": "Apache-2.0",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/BEWATEC-Berlin"
+  },
   "dependencies": {
-    "foundation-sites": "~6.5.3",
+    "@bevacqua/rome": "~3.0.4",
     "hammerjs": "~2.0.8",
     "material-design-icons-iconfont": "^4.0.5",
     "roboto-fontface-woff": "^0.8.0",
     "materialize-css": "~1.0.0",
-    "moment": "~2.24.0",
-    "rome": "~2.1.22",
-    "sortablejs": "~1.8.3"
+    "moment": "~2.29.0",
+    "sortablejs": "~1.8.3",
+    "tslib": "^2.4.0"
   },
   "peerDependencies": {
-    "@angular/common": "^7.2.0 || ^8.0.0",
-    "@angular/core": "^7.2.0 || ^8.0.0",
-    "core-js": "^2.5.4",
-    "tslib": "^1.9.0"
+    "@angular/common": "^13.3.3",
+    "@angular/core": "^13.3.3",
+    "core-js": "^3.6.5",
+    "foundation-sites": "6.5.3"
   }
 }
