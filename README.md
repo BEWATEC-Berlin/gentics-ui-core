@@ -1,14 +1,18 @@
 # Gentics UI Core
 
+> The upstream project has moved to a [new location](https://github.com/gentics/cms-oss/tree/dev/cms-ui/libs/ui-core) and its original repository is read-only.
+>
+> This BEWATEC fork retains its own date picker customizations.
+
 This is the common core framework for the Gentics CMS and Mesh UI, and other Angular applications.
 
-Gentics UI Core 7.8.0 and up supports Angular 7 and 8.
+This fork's version 13.1.0 supports Angular 13. Applications using earlier versions need to migrate their Angular dependencies.
 
 ## Using ui-core in a project
 
-1. Install via npm:
+1. Configure the `@bewatec-berlin` scope to use GitHub Packages and authenticate as required, then install:
 ```
-npm install gentics-ui-core --save
+npm install @bewatec-berlin/gentics-ui-core --save
 ```
 Note that npm will say that the `foundation-sites` package, which is a dependency of UI Core, requires a peer dependency of `jquery` and `what-input`. For the usage of foundation-sites within gentics-ui-core these peer dependencies are not needed.
 
@@ -17,7 +21,7 @@ Note that npm will say that the `foundation-sites` package, which is a dependenc
 ```TypeScript
 // app.module.ts
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { GenticsUICoreModule } from 'gentics-ui-core';
+import { GenticsUICoreModule } from '@bewatec-berlin/gentics-ui-core';
 
 @NgModule({
     // ...
@@ -63,7 +67,7 @@ platformBrowserDynamic().bootstrapModule(AppModule,
 
 ## View Encapsulation
 
-Do not use any ViewEncapsulation other than `ViewEncapsulation.None` (which is the default), because some UI Core components use the CSS `/deep/` selector.
+Do not use any ViewEncapsulation other than `ViewEncapsulation.None` (which is the default), because some UI Core components use the CSS `::ng-deep` selector.
 
 ## Lazy Loading of Routes
 
@@ -127,9 +131,9 @@ import 'web-animations-js';  // Run `npm install --save web-animations-js`.
 
 ```SCSS
 // styles.scss
-@import "~gentics-ui-core/styles/variables";
-@import "~gentics-ui-core/styles/mixins";
-@import "~gentics-ui-core/styles/core";
+@import "node_modules/@bewatec-berlin/gentics-ui-core/styles/variables";
+@import "node_modules/@bewatec-berlin/gentics-ui-core/styles/mixins";
+@import "node_modules/@bewatec-berlin/gentics-ui-core/styles/core";
 
 // ...
 ```
@@ -197,13 +201,10 @@ This will rebuild the docs app on every change to the source files and serve the
 
 ### Releasing
 
-1. Bump the version in `projects/gentics-ui-core/package.json` to the desired value
-2. `git commit -am 'vX.Y.Z'`
-3. `git tag vX.Y.Z`
-4. `git reset --hard HEAD^`
-5. `git push origin vX.Y.Z master`
+Update the version in `package.json` and `projects/gentics-ui-core/package.json`, synchronize
+`package-lock.json`, and review the release changes before tagging or publishing.
 
-#### Publish to npm
+#### Publish to GitHub Packages
 
 1. `npm run build -- gentics-ui-core`
 2. `npm publish ./dist/gentics-ui-core`
